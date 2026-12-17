@@ -5,7 +5,7 @@ const files = [
   './icon-512.png', './maskable-192.png', './maskable-512.png',
 ];
 const prefix = `vless-vault:${self.registration.scope}:`;
-const cacheName = prefix + '1';
+const cacheName = prefix + '2';
 const shell = new Set(files.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));

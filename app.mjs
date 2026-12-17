@@ -70,6 +70,9 @@ function render() {
     const add = row.querySelector('.add');
     add.setAttribute('href', hiddifyLink(server.link, server.name));
     add.setAttribute('aria-label', `Добавить в Hiddify — ${server.name}`);
+    add.addEventListener('click', () => {
+      status('Если Hiddify отклонит ссылку, скопируйте ключ и выберите в Hiddify «+ → Буфер обмена».');
+    });
     row.querySelector('.copy').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(server.link);
