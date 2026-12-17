@@ -86,11 +86,22 @@ li { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; ba
 .server { min-width: 0; flex: 1; }
 .name { overflow-wrap: anywhere; font-weight: 620; font-size: 13px; line-height: 1.25; }
 .transport { color: var(--subtle); font-size: 11px; }
+.details { display: flex; flex-wrap: wrap; column-gap: 6px; align-items: baseline; }
+.latency { color: var(--mint); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.latency.missing { color: var(--subtle); }
 .add { font-size: 11px; text-align: center; white-space: nowrap; flex: none; }
 .copy { width: 37px !important; }
 footer { margin-top: auto; padding: 12px 0 0; text-align: center; }
 footer button { background: none; border: 0; color: var(--subtle); font-size: 12px; padding: 8px; text-decoration: underline; text-underline-offset: 2px; }
 footer p { color: var(--subtle); font-size: 12px; margin: 0 0 6px; }
+dialog { max-width: min(390px, calc(100vw - 24px)); border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: var(--card); color: inherit; }
+dialog::backdrop { background: rgb(0 0 0 / 65%); }
+dialog h2 { margin: 0 0 8px; font-size: 17px; }
+dialog p { margin: 0 0 16px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.dialog-actions button:not(.primary), .bridge-state button { padding: 0 10px; background: transparent; color: var(--subtle); border: 0; }
+.dialog-actions form { display: contents; }
+.bridge-state { text-align: center; padding-top: 6px; font-size: 11px; }
 @media (max-width: 350px) {
   li { gap: 5px; padding-left: 6px; }
   .add { padding-inline: 5px; }

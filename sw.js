@@ -1,11 +1,11 @@
 // Cache the application shell. Network and IndexedDB handle the encrypted payload.
 const files = [
-  './', './index.html', './style.css', './app.mjs', './model.mjs', './storage.mjs',
+  './', './index.html', './style.css', './app.mjs', './model.mjs', './storage.mjs', './bridge.mjs',
   './manifest.webmanifest', './icon.svg', './favicon.png', './icon-192.png',
   './icon-512.png', './maskable-192.png', './maskable-512.png',
 ];
 const prefix = `vless-vault:${self.registration.scope}:`;
-const cacheName = prefix + '2';
+const cacheName = prefix + '3';
 const shell = new Set(files.map(path => new URL(path, self.registration.scope).href));
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(files)).then(() => self.skipWaiting()));

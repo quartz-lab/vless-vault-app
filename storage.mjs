@@ -25,3 +25,4 @@ async function transaction(mode, operation) {
 export const read = id => transaction('readonly', store => store.get(id));
 export const write = (id, value) => transaction('readwrite', store => store.put(value, id));
 export const forget = () => transaction('readwrite', store => store.delete('key'));
+export const clearBridge = () => transaction('readwrite', store => store.delete('bridge'));

@@ -45,16 +45,38 @@
       <button id="install-link" type="button">Добавить на главный экран</button>
       <p id="install-help" hidden>Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».</p>
     </footer>
+    <div id="bridge-state" class="bridge-state" hidden><button type="button" id="disconnect-bridge">Отвязать помощник Android</button></div>
     <noscript>Для открытия хранилища включите JavaScript.</noscript>
   </main>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <h2 id="import-title">Добавить в Hiddify</h2>
+    <p>Выберите скачанный файл <strong id="profile-file"></strong> через «+ → Файл» в Hiddify.</p>
+    <div class="dialog-actions">
+      <button id="close-import" type="button">Закрыть</button>
+      <a class="primary" id="open-hiddify" href="hiddify:///home">Открыть Hiddify</a>
+    </div>
+  </dialog>
+  <dialog id="pair-dialog" aria-labelledby="pair-title">
+    <h2 id="pair-title">Привязать помощник Android?</h2>
+    <p>Подтвердите, если открыли Vault из установленного помощника.</p>
+    <div class="dialog-actions">
+      <form method="dialog"><button>Отмена</button></form>
+      <button class="primary" type="button" id="pair-now">Привязать</button>
+    </div>
+  </dialog>
+  <dialog id="bridge-dialog" aria-labelledby="bridge-title">
+    <h2 id="bridge-title">Помощник недоступен</h2>
+    <p>Откройте помощник Android и привяжите его заново, либо импортируйте локальный файл.</p>
+    <div class="dialog-actions"><button type="button" id="add-with-file">Понятно</button></div>
+  </dialog>
   <template id="row">
     <li>
       <span class="flag" aria-hidden="true"></span>
       <div class="server">
         <div class="name"></div>
-        <div class="transport"></div>
+        <div class="details"><span class="transport"></span><span class="latency"></span></div>
       </div>
-      <a class="primary add">Добавить в Hiddify</a>
+      <a class="primary add" href="#" role="button">Добавить в Hiddify</a>
       <button class="icon copy" type="button" aria-label="Копировать VLESS-ключ" title="Копировать VLESS-ключ">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5V4H6a2 2 0 0 0-2 2v9h1"/></svg>
       </button>

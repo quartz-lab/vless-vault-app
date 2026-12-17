@@ -23,26 +23,43 @@ export async function derive(password, salt) {
   );
 }
 
-export async function decrypt(envelope, key) {
+async function openEnvelope(envelope, key, context) {
   let clear;
   try {
     clear = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: decode(envelope.iv), additionalData: encoder.encode('VLESS Vault v1') },
+      { name: 'AES-GCM', iv: decode(envelope.iv), additionalData: encoder.encode(context) },
       key, decode(envelope.data),
     );
   } catch {
     throw new Error('Пароль не подходит или файл хранилища повреждён.');
   }
   try {
-    const { updatedAt, links } = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(clear));
-    if (typeof updatedAt !== 'string' || !Number.isFinite(Date.parse(updatedAt)) ||
-        !Array.isArray(links) || !links.length) throw new Error();
-    return { updatedAt, servers: links.map(server) };
-  } catch {
-    throw new Error('Файл содержит некорректный список серверов.');
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(clear));
   } finally {
     new Uint8Array(clear).fill(0);
   }
+}
+
+export async function decrypt(envelope, key) {
+  const payload = await openEnvelope(envelope, key, 'VLESS Vault v1');
+  try {
+    const { updatedAt, links } = payload;
+    if (typeof updatedAt !== 'string' || !Number.isFinite(Date.parse(updatedAt)) ||
+        !Array.isArray(links) || !links.length) throw new Error();
+    return { updatedAt, servers: links.map(server), snapshot: envelope.iv };
+  } catch {
+    throw new Error('Файл содержит некорректный список серверов.');
+  }
+}
+
+export async function decryptLatency(envelope, key, snapshot, count) {
+  const { snapshot: forSnapshot, measuredAt, ms } = await openEnvelope(envelope, key, 'VLESS Vault latency v1');
+  if (forSnapshot !== snapshot || !Array.isArray(ms) || ms.length !== count ||
+      !Number.isFinite(Date.parse(measuredAt)) ||
+      !ms.every(value => value === null || (Number.isInteger(value) && value >= 1 && value <= 10000))) {
+    throw new Error('Замеры относятся к другому списку или повреждены.');
+  }
+  return { measuredAt, ms };
 }
 
 const countryNames = [
@@ -111,7 +128,9 @@ export function server(link) {
   return { link, name, displayName, flag, countries, transport, keywords };
 }
 
-export function hiddifyLink(link, name) {
-  // Hiddify v5.9.15 treats host=import as an external add request, and unwraps url exactly once.
-  return `hiddify://import/?url=${encodeURIComponent(link)}&name=${encodeURIComponent(name)}`;
+export function hiddifyProfile(link) {
+  if (typeof link !== 'string' || !link.startsWith('vless://') || /[\r\n]/.test(link)) {
+    throw new Error('В файле должен быть ровно один профиль VLESS.');
+  }
+  return new Blob([link, '\n'], { type: 'text/plain;charset=utf-8' });
 }
