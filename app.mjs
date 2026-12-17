@@ -304,10 +304,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-showInstall();
-navigator.serviceWorker?.register('./sw.js').catch(() => {});
-setBusy(true);
-try {
+async function showPairing() {
   const pairing = new URLSearchParams(location.hash.slice(1)).get('pair');
   if (pairing) {
     history.replaceState(null, '', location.pathname + location.search);
@@ -331,6 +328,15 @@ try {
       status('Не удалось прочитать ключ помощника.', true);
     }
   }
+}
+
+$('pair-cancel').addEventListener('click', () => $('pair-dialog').close());
+window.addEventListener('hashchange', showPairing);
+showInstall();
+navigator.serviceWorker?.register('./sw.js').catch(() => {});
+setBusy(true);
+try {
+  await showPairing();
   const savedBridge = await read('bridge').catch(() => null);
   if (savedBridge) {
     receiver ??= await bridgeKey(savedBridge).catch(() => undefined);

@@ -100,8 +100,8 @@ dialog h2 { margin: 0 0 8px; font-size: 17px; }
 dialog p { margin: 0 0 16px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .dialog-actions button:not(.primary), .bridge-state button { padding: 0 10px; background: transparent; color: var(--subtle); border: 0; }
-.dialog-actions form { display: contents; }
 .bridge-state { text-align: center; padding-top: 6px; font-size: 11px; }
+.latency-origin { color: var(--subtle); font-size: 11px; margin: 6px 0 -3px; }
 @media (max-width: 350px) {
   li { gap: 5px; padding-left: 6px; }
   .add { padding-inline: 5px; }

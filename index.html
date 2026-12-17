@@ -38,6 +38,7 @@
     </form>
     <section id="catalog" aria-label="Серверы" hidden>
       <input id="search" type="search" placeholder="Поиск сервера или страны" aria-label="Поиск сервера или страны" autocomplete="off">
+      <p class="latency-origin">Задержка TCP с GitHub Actions</p>
       <p id="empty" hidden>Серверы не найдены.</p>
       <ul id="servers"></ul>
     </section>
@@ -60,7 +61,7 @@
     <h2 id="pair-title">Привязать помощник Android?</h2>
     <p>Подтвердите, если открыли Vault из установленного помощника.</p>
     <div class="dialog-actions">
-      <form method="dialog"><button>Отмена</button></form>
+      <button id="pair-cancel" type="button">Отмена</button>
       <button class="primary" type="button" id="pair-now">Привязать</button>
     </div>
   </dialog>
